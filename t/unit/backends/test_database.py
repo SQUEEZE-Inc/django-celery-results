@@ -81,24 +81,6 @@ class test_DatabaseBackend:
             x._cache = None
         assert x.result is None
 
-    def test_backend_secrets(self):
-        tid = uuid()
-        request = mock.MagicMock()
-        request.task = 'my_task'
-        request.args = ['a', 1, 'password']
-        request.kwargs = {'c': 3, 'd': 'e', 'password': 'password'}
-        request.argsrepr = 'argsrepr'
-        request.kwargsrepr = 'kwargsrepr'
-        request.hostname = 'celery@ip-0-0-0-0'
-        request.chord = None
-        result = {'foo': 'baz'}
-
-        self.b.mark_as_done(tid, result, request=request)
-
-        mindb = self.b.get_task_meta(tid)
-        assert mindb.get('task_args') == 'argsrepr'
-        assert mindb.get('task_kwargs') == 'kwargsrepr'
-        assert mindb.get('worker') == 'celery@ip-0-0-0-0'
 
     def test_on_chord_part_return(self):
         """Test if the ChordCounter is properly decremented and the callback is
