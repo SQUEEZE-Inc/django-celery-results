@@ -29,7 +29,7 @@ matrix:
 
 
 install: travis_retry pip install -U tox-travis
-script: tox -v -- -v
+script: bash scripts/verify.sh legacy
 after_success:
   - .tox/$TRAVIS_PYTHON_VERSION/bin/coverage xml
   - .tox/$TRAVIS_PYTHON_VERSION/bin/codecov -e TOXENV
